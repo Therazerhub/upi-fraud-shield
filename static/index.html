@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>UPI Sentinel — Real-Time Fraud Detection &amp; Intervention</title>
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-mark">◈</span>
+      <div>
+        <h1>UPI SENTINEL</h1>
+        <p class="subtitle">Real-Time Pre/Post-Execution Fraud &amp; Mule-Ring Intervention</p>
+      </div>
+    </div>
+
+    <div class="telemetry-strip" aria-label="System Telemetry">
+      <div class="metric-pill">
+        <span class="label">STREAM</span>
+        <span id="ws-status" class="value status-live">● CONNECTING</span>
+      </div>
+      <div class="metric-pill">
+        <span class="label">EVALUATED</span>
+        <span id="m-total" class="value mono">0</span>
+      </div>
+      <div class="metric-pill">
+        <span class="label">BLOCKED</span>
+        <span id="m-blocked" class="value mono">0</span>
+      </div>
+      <div class="metric-pill">
+        <span class="label">PREVENTED</span>
+        <span id="m-prevented" class="value mono">₹0</span>
+      </div>
+      <div class="metric-pill">
+        <span class="label">AVG LATENCY</span>
+        <span id="m-latency" class="value mono">0.0 ms</span>
+      </div>
+      <div class="metric-pill">
+        <span class="label">ROC-AUC</span>
+        <span id="m-auc" class="value mono">0.000</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="grid-shell">
+    <!-- LEFT: Attack Studio & Custom Evaluator -->
+    <section class="panel" aria-labelledby="studio-heading">
+      <div class="panel-header">
+        <h2 id="studio-heading">ATTACK STUDIO</h2>
+        <div class="mode-toggle" role="group" aria-label="Execution Mode">
+          <button type="button" class="mode-btn active" data-mode="pre_exec">PRE-EXEC</button>
+          <button type="button" class="mode-btn" data-mode="post_exec">POST-EXEC</button>
+        </div>
+      </div>
+
+      <p class="hint">Trigger realistic UPI attack vectors or evaluate a custom payload.</p>
+      <div id="scenario-list" class="scenario-grid"></div>
+
+      <hr class="divider" />
+
+      <h3 class="subheading">CUSTOM TRANSACTION PROBE</h3>
+      <form id="custom-tx-form" class="tx-form">
+        <div class="field-row">
+          <label for="f-sender">Sender VPA</label>
+          <input id="f-sender" type="text" value="razer@okaxis" required />
+        </div>
+        <div class="field-row">
+          <label for="f-beneficiary">Beneficiary VPA</label>
+          <input id="f-beneficiary" type="text" value="kyc.refund.help@ybl" required />
+        </div>
+        <div class="field-pair">
+          <div class="field-row">
+            <label for="f-amount">Amount (₹)</label>
+            <input id="f-amount" type="number" min="1" step="1" value="42000" required />
+          </div>
+          <div class="field-row">
+            <label for="f-type">Type</label>
+            <select id="f-type">
+              <option value="P2P">P2P</option>
+              <option value="P2M">P2M</option>
+              <option value="COLLECT">COLLECT</option>
+              <option value="MANDATE">MANDATE</option>
+            </select>
+          </div>
+        </div>
+        <div class="field-pair">
+          <div class="field-row">
+            <label for="f-city">City</label>
+            <select id="f-city">
+              <option value="Mumbai|19.0760|72.8777">Mumbai</option>
+              <option value="Delhi|28.6139|77.2090">Delhi</option>
+              <option value="Bengaluru|12.9716|77.5946">Bengaluru</option>
+              <option value="Jaipur|26.9124|75.7873">Jaipur</option>
+            </select>
+          </div>
+          <div class="field-row">
+            <label for="f-device">Device ID</label>
+            <input id="f-device" type="text" value="dev-rogue-99" required />
+          </div>
+        </div>
+
+        <div class="flags-grid">
+          <label class="check"><input id="f-rooted" type="checkbox" /> Rooted / Emu</label>
+          <label class="check"><input id="f-simswap" type="checkbox" /> SIM Swap (&lt;4h)</label>
+          <label class="check"><input id="f-screenshare" type="checkbox" /> Screen-Share</label>
+          <label class="check"><input id="f-vpn" type="checkbox" /> VPN / Proxy</label>
+        </div>
+
+        <button type="submit" class="btn-primary">EVALUATE TRANSACTION</button>
+      </form>
+    </section>
+
+    <!-- CENTER: Live Stream -->
+    <section class="panel stream-panel" aria-labelledby="stream-heading">
+      <div class="panel-header">
+        <h2 id="stream-heading">LIVE TRANSACTION STREAM</h2>
+        <span class="mono muted" id="stream-count">0 events</span>
+      </div>
+      <div id="tx-stream" class="tx-stream" role="list"></div>
+    </section>
+
+    <!-- RIGHT: Deep-Dive Inspector + Mule Graph -->
+    <section class="panel inspector-panel" aria-labelledby="inspector-heading">
+      <div class="panel-header">
+        <h2 id="inspector-heading">RISK INSPECTOR &amp; INTERVENTION</h2>
+        <span id="insp-id" class="mono muted">—</span>
+      </div>
+
+      <div id="inspector-empty" class="empty-state">
+        Select any transaction from the stream to inspect its 6-dimension signal breakdown, ML attributions, and intervention controls.
+      </div>
+
+      <div id="inspector-body" class="inspector-body hidden">
+        <div class="score-hero">
+          <div>
+            <div class="mono muted small" id="insp-route"></div>
+            <div class="amount-large mono" id="insp-amount">₹0</div>
+          </div>
+          <div class="score-box">
+            <span id="insp-score" class="score-num mono">0.0</span>
+            <span id="insp-decision" class="badge">ALLOW</span>
+          </div>
+        </div>
+
+        <div class="submetrics-row mono">
+          <span>ML Prob: <strong id="insp-ml">0%</strong></span>
+          <span>Anomaly: <strong id="insp-anom">0%</strong></span>
+          <span>Graph: <strong id="insp-graph">0%</strong></span>
+          <span>Geo Vel: <strong id="insp-geo">0 km/h</strong></span>
+        </div>
+
+        <div class="section-block">
+          <h3 class="subheading">6-DIMENSION SIGNAL BREAKDOWN</h3>
+          <div id="signal-bars" class="signal-bars"></div>
+        </div>
+
+        <div class="section-block">
+          <h3 class="subheading">REASON CODES &amp; EXPLAINABILITY</h3>
+          <div id="reason-tags" class="tag-list"></div>
+          <ul id="attr-list" class="attr-list"></ul>
+        </div>
+
+        <div class="section-block">
+          <h3 class="subheading">INTERVENTION CONTROLS (<span id="insp-status" class="mono"></span>)</h3>
+          <div class="action-row">
+            <button type="button" class="btn-action" data-action="APPROVE_STEP_UP">Approve Step-Up</button>
+            <button type="button" class="btn-action" data-action="HOLD_AND_VERIFY">Hold &amp; Verify</button>
+            <button type="button" class="btn-action btn-danger" data-action="BLOCK_AND_BLACKLIST">Block &amp; Blacklist VPA</button>
+            <button type="button" class="btn-action" data-action="MARK_FALSE_POSITIVE">Mark False Positive</button>
+          </div>
+        </div>
+      </div>
+
+      <hr class="divider" />
+
+      <div class="panel-header">
+        <h2 class="subheading">MULE NETWORK GRAPH (LIVE)</h2>
+        <span id="graph-meta" class="mono muted small">0 nodes</span>
+      </div>
+      <div class="graph-box">
+        <svg id="mule-graph" viewBox="0 0 460 220" role="img" aria-label="UPI Transaction Mule Network Graph"></svg>
+      </div>
+    </section>
+  </main>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
