@@ -1,0 +1,593 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>UPI SENTINEL // Neo-Brutalist Pitch Deck</title>
+  <style>
+    :root {
+      --bg: #faf9f5;
+      --ink: #0a0a0a;
+      --yellow: #facc15;
+      --coral: #ff4d4d;
+      --mint: #4ade80;
+      --cyan: #38bdf8;
+      --white: #ffffff;
+      --border: 3px solid #0a0a0a;
+      --shadow: 7px 7px 0 #0a0a0a;
+      --shadow-sm: 4px 4px 0 #0a0a0a;
+      --mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+      --sans: "Space Grotesk", "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--sans);
+      background-image: radial-gradient(#0a0a0a 1px, transparent 1px);
+      background-size: 24px 24px;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .nav-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 24px;
+      background: var(--white);
+      border-bottom: var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+
+    .brand-tag {
+      font-family: var(--mono);
+      font-weight: 800;
+      font-size: 14px;
+      background: var(--yellow);
+      border: var(--border);
+      padding: 6px 12px;
+      box-shadow: var(--shadow-sm);
+      letter-spacing: 0.06em;
+    }
+
+    .nav-controls {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .btn-brutal {
+      font-family: var(--mono);
+      font-weight: 800;
+      font-size: 12px;
+      background: var(--white);
+      color: var(--ink);
+      border: var(--border);
+      padding: 8px 14px;
+      box-shadow: var(--shadow-sm);
+      cursor: pointer;
+      text-decoration: none;
+      transition: transform 0.08s ease, box-shadow 0.08s ease;
+    }
+
+    .btn-brutal:hover {
+      transform: translate(-1px, -1px);
+      box-shadow: 6px 6px 0 #0a0a0a;
+    }
+
+    .btn-brutal:active {
+      transform: translate(3px, 3px);
+      box-shadow: 1px 1px 0 #0a0a0a;
+    }
+
+    .btn-accent { background: var(--yellow); }
+    .btn-dark { background: var(--ink); color: var(--white); }
+
+    .slide-counter {
+      font-family: var(--mono);
+      font-weight: 800;
+      font-size: 13px;
+      padding: 6px 10px;
+      border: var(--border);
+      background: var(--bg);
+    }
+
+    .deck-stage {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 28px 24px 40px;
+    }
+
+    .slide {
+      display: none;
+      width: 100%;
+      max-width: 1140px;
+      min-height: 600px;
+      background: var(--white);
+      border: var(--border);
+      box-shadow: 12px 12px 0 #0a0a0a;
+      padding: 40px 44px;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 24px;
+    }
+
+    .slide.active { display: flex; }
+
+    .kicker {
+      display: inline-block;
+      font-family: var(--mono);
+      font-size: 12px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      background: var(--ink);
+      color: var(--yellow);
+      padding: 5px 12px;
+      margin-bottom: 12px;
+    }
+
+    h1.hero {
+      font-size: clamp(38px, 5vw, 64px);
+      line-height: 1.02;
+      margin: 0 0 16px;
+      font-weight: 900;
+      letter-spacing: -0.03em;
+      text-transform: uppercase;
+    }
+
+    h2.slide-title {
+      font-size: clamp(26px, 3.2vw, 40px);
+      line-height: 1.08;
+      margin: 0 0 12px;
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: -0.02em;
+    }
+
+    .lead {
+      font-size: 18px;
+      font-weight: 500;
+      max-width: 780px;
+      margin: 0;
+      line-height: 1.45;
+    }
+
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+
+    @media (max-width: 900px) {
+      .grid-2, .grid-3, .grid-4 { grid-template-columns: 1fr; }
+      .slide { padding: 24px; }
+    }
+
+    .card {
+      border: var(--border);
+      box-shadow: var(--shadow-sm);
+      padding: 18px;
+      background: var(--bg);
+    }
+
+    .card-yellow { background: var(--yellow); }
+    .card-coral { background: var(--coral); color: var(--white); }
+    .card-mint { background: var(--mint); }
+    .card-cyan { background: var(--cyan); }
+    .card-dark { background: var(--ink); color: var(--white); }
+
+    .card h3 {
+      margin: 0 0 8px;
+      font-size: 15px;
+      font-weight: 900;
+      text-transform: uppercase;
+      font-family: var(--mono);
+    }
+
+    .card p, .card li {
+      margin: 0;
+      font-size: 14px;
+      line-height: 1.45;
+    }
+
+    .card ul {
+      margin: 8px 0 0;
+      padding-left: 18px;
+    }
+
+    .stat-num {
+      font-family: var(--mono);
+      font-size: 38px;
+      font-weight: 900;
+      line-height: 1;
+      margin-bottom: 6px;
+    }
+
+    .pipe-flow {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .pipe-box {
+      flex: 1;
+      min-width: 150px;
+      border: var(--border);
+      box-shadow: var(--shadow-sm);
+      padding: 14px;
+      background: var(--white);
+      font-family: var(--mono);
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .pipe-arrow {
+      font-family: var(--mono);
+      font-size: 22px;
+      font-weight: 900;
+    }
+
+    .formula-bar {
+      font-family: var(--mono);
+      font-size: 14px;
+      font-weight: 800;
+      background: var(--ink);
+      color: var(--yellow);
+      border: var(--border);
+      padding: 14px 18px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .slide-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-top: 2px solid var(--ink);
+      padding-top: 12px;
+      font-family: var(--mono);
+      font-size: 11px;
+      font-weight: 700;
+    }
+
+    @media print {
+      .nav-bar { display: none; }
+      body { background: #fff; }
+      .deck-stage { display: block; padding: 0; }
+      .slide {
+        display: flex !important;
+        page-break-after: always;
+        box-shadow: none;
+        margin-bottom: 24px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="nav-bar">
+    <div class="brand-tag">UPI SENTINEL // HACKATHON DECK</div>
+    <div class="nav-controls">
+      <button class="btn-brutal" id="prev-btn">← PREV</button>
+      <span class="slide-counter" id="slide-counter">01 / 09</span>
+      <button class="btn-brutal" id="next-btn">NEXT →</button>
+      <a class="btn-brutal btn-accent" href="/">OPEN LIVE SYSTEM ↗</a>
+    </div>
+  </header>
+
+  <main class="deck-stage">
+    <!-- SLIDE 1 -->
+    <section class="slide active">
+      <div>
+        <span class="kicker">HACKATHON 2026 // REAL-TIME PAYMENTS SECURITY</span>
+        <h1 class="hero">UPI SENTINEL:<br/>STOPPING FRAUD<br/>BEFORE SETTLEMENT.</h1>
+        <p class="lead">
+          An autonomous real-time fraud detection &amp; intervention engine analyzing 6 behavioral, device, velocity, graph, and geo-context signals in under 30ms — before or immediately after UPI execution.
+        </p>
+      </div>
+      <div class="grid-3">
+        <div class="card card-yellow">
+          <div class="stat-num">6 SIGNALS</div>
+          <p>Tx Pattern, Device, Velocity, Beneficiary Graph, Geo/Context, History</p>
+        </div>
+        <div class="card card-mint">
+          <div class="stat-num">&lt; 30 MS</div>
+          <p>Sub-30ms hybrid ML + IsolationForest + Graph scoring per transaction</p>
+        </div>
+        <div class="card card-dark">
+          <div class="stat-num">PRE + POST</div>
+          <p>Blocks pre-execution drains &amp; triggers post-execution lien freezes</p>
+        </div>
+      </div>
+      <div class="slide-footer">
+        <span>USE ← / → KEYS TO NAVIGATE</span>
+        <span>01 // TITLE</span>
+      </div>
+    </section>
+
+    <!-- SLIDE 2 -->
+    <section class="slide">
+      <div>
+        <span class="kicker">02 // THE PROBLEM</span>
+        <h2 class="slide-title">STATIC RULES DIE IN REAL-TIME UPI.</h2>
+        <p class="lead">Modern UPI fraud is multi-vector, fast, and social-engineered. Threshold rules ("block &gt; ₹50,000") miss coordinated attacks.</p>
+      </div>
+      <div class="grid-2">
+        <div class="card card-coral">
+          <h3>01 / SCREEN-SHARE &amp; KYC SCAMS</h3>
+          <p>Attackers keep victims on an active call + AnyDesk/TeamViewer and push a `COLLECT` request under ₹40k — bypassing amount-only rules.</p>
+        </div>
+        <div class="card card-yellow">
+          <h3>02 / ₹1 MICRO-PROBE → DRAIN</h3>
+          <p>Fraudsters validate stolen credentials with a ₹1–₹10 probe, then drain ₹50k–₹95k within 90 seconds.</p>
+        </div>
+        <div class="card">
+          <h3>03 / MULE-RING FAN-IN</h3>
+          <p>10 compromised accounts funnel ₹18k each into a single mule VPA from a shared emulator farm in under 15 minutes.</p>
+        </div>
+        <div class="card">
+          <h3>04 / SIM SWAP &amp; IMPOSSIBLE TRAVEL</h3>
+          <p>New device + recent SIM swap + 1,100 km Mumbai→Delhi geo-jump in 4 minutes over a VPN.</p>
+        </div>
+      </div>
+      <div class="slide-footer">
+        <span>UPI SENTINEL // THREAT LANDSCAPE</span>
+        <span>02 // PROBLEM</span>
+      </div>
+    </section>
+
+    <!-- SLIDE 3 -->
+    <section class="slide">
+      <div>
+        <span class="kicker">03 // SYSTEM ARCHITECTURE</span>
+        <h2 class="slide-title">HYBRID STREAMING PIPELINE</h2>
+        <p class="lead">Every incoming UPI event passes through stateful behavioral profiling, graph analysis, and a dual-model ML ensemble.</p>
+      </div>
+      <div class="pipe-flow">
+        <div class="pipe-box">1. UPI EVENT<br/><span style="font-weight:400">PRE_EXEC / POST_EXEC</span></div>
+        <div class="pipe-arrow">→</div>
+        <div class="pipe-box card-yellow">2. 6-DIM EXTRACTOR<br/><span style="font-weight:400">22 Features + Welford</span></div>
+        <div class="pipe-arrow">→</div>
+        <div class="pipe-box card-cyan">3. MULE GRAPH<br/><span style="font-weight:400">Fan-In &amp; Device Farm</span></div>
+        <div class="pipe-arrow">→</div>
+        <div class="pipe-box card-mint">4. ML ENSEMBLE<br/><span style="font-weight:400">HGB + IsolationForest</span></div>
+        <div class="pipe-arrow">→</div>
+        <div class="pipe-box card-coral">5. INTERVENTION<br/><span style="font-weight:400">Block / Step-Up / Freeze</span></div>
+      </div>
+      <div class="grid-2">
+        <div class="card">
+          <h3>STATEFUL &amp; POISON-PROOF</h3>
+          <p>User Welford baselines (rolling mean &amp; variance) only update on clean `ALLOW` transactions — blocked attacks never poison future baselines.</p>
+        </div>
+        <div class="card">
+          <h3>IDEMPOTENT &amp; AUDITABLE</h3>
+          <p>SQLite WAL-mode persistence guarantees idempotent `transaction_id` evaluation plus full analyst intervention audit logs and live WebSocket broadcast.</p>
+        </div>
+      </div>
+      <div class="slide-footer">
+        <span>FASTAPI + WEBSOCKETS + SCIKIT-LEARN + SQLITE WAL</span>
+        <span>03 // ARCHITECTURE</span>
+      </div>
+    </section>
+
+    <!-- SLIDE 4 -->
+    <section class="slide">
+      <div>
+        <span class="kicker">04 // 6 SIGNAL DIMENSIONS</span>
+        <h2 class="slide-title">DEEP MULTI-SIGNAL TELEMETRY</h2>
+      </div>
+      <div class="grid-3">
+        <div class="card card-yellow">
+          <h3>1. TX PATTERNS</h3>
+          <p>Amount z-score vs. user mean/std, round-number structuring, `COLLECT`/`MANDATE` risk, odd-hour IST (1–4 AM).</p>
+        </div>
+        <div class="card">
+          <h3>2. DEVICE INFO</h3>
+          <p>Unseen device fingerprint, rooted/emulator detection, SIM-swap `&lt;=48h`, active screen-share &amp; concurrent call.</p>
+        </div>
+        <div class="card card-cyan">
+          <h3>3. VELOCITY</h3>
+          <p>1m / 5m / 1h sliding-window burst counts &amp; sums, plus ₹1–₹15 micro-probe followed by high-value drain.</p>
+        </div>
+        <div class="card card-coral">
+          <h3>4. BENEFICIARY &amp; GRAPH</h3>
+          <p>First-time payee, lure VPA regex (`kyc`, `refund`, `support`), mule-ring fan-in, shared-device farms.</p>
+        </div>
+        <div class="card">
+          <h3>5. LOCATION &amp; CONTEXT</h3>
+          <p>Haversine geo-velocity (`&gt;900 km/h` impossible travel), VPN/proxy flags, foreign IP country mismatch.</p>
+        </div>
+        <div class="card card-mint">
+          <h3>6. HISTORICAL BEHAVIOR</h3>
+          <p>Cold-start high-value guard + behavioral drift when new device + new payee + 2× mean converge.</p>
+        </div>
+      </div>
+      <div class="slide-footer">
+        <span>22 NORMALIZED FEATURES EXTRACTED PER TRANSACTION</span>
+        <span>04 // SIGNALS</span>
+      </div>
+    </section>
+
+    <!-- SLIDE 5 -->
+    <section class="slide">
+      <div>
+        <span class="kicker">05 // HYBRID ML + EXPLAINABILITY</span>
+        <h2 class="slide-title">SUPERVISED + ZERO-DAY ANOMALY FUSION</h2>
+      </div>
+      <div class="formula-bar">
+        RISK_SCORE = (0.48 × ML_PROB + 0.30 × RULE_COMPOSITE + 0.12 × ANOMALY + 0.10 × GRAPH) × 100
+      </div>
+      <div class="grid-3">
+        <div class="card card-yellow">
+          <h3>HISTGRADIENTBOOSTING</h3>
+          <p>Trained on 12,000 realistic UPI transactions across 7 fraud typologies. Captures non-linear feature interactions in &lt;5ms.</p>
+        </div>
+        <div class="card">
+          <h3>ISOLATION FOREST</h3>
+          <p>Fitted strictly on legitimate traffic so zero-day attack patterns not seen in training still spike the anomaly score.</p>
+        </div>
+        <div class="card card-dark">
+          <h3>HARD SAFETY FLOORS</h3>
+          <p>Deterministic overrides for unmistakable fraud: active screen-share + ₹5k+, impossible travel + new device, or blacklisted VPA.</p>
+        </div>
+      </div>
+      <div class="card">
+        <h3>GLASS-BOX EXPLAINABILITY</h3>
+        <p>Every score outputs exact `reason_codes` (e.g., `SCREEN_SHARE_ACTIVE`, `IMPOSSIBLE_TRAVEL`, `MULE_RING_FAN_IN`) and top σ-deviation feature attributions for SOC analysts.</p>
+      </div>
+      <div class="slide-footer">
+        <span>NO BLACK-BOX REJECTIONS // FULL FEATURE ATTRIBUTION</span>
+        <span>05 // ML ENGINE</span>
+      </div>
+    </section>
+
+    <!-- SLIDE 6 -->
+    <section class="slide">
+      <div>
+        <span class="kicker">06 // GRAPH INTELLIGENCE</span>
+        <h2 class="slide-title">REAL-TIME MULE-RING DETECTOR</h2>
+        <p class="lead">Fraudsters coordinate across accounts. `TransactionGraph` maintains sliding-window directed &amp; device-bipartite edges in memory.</p>
+      </div>
+      <div class="grid-3">
+        <div class="card card-coral">
+          <h3>MULE FAN-IN</h3>
+          <p>Flags any beneficiary VPA receiving transfers from `≥4` distinct senders within a 15-minute window (`MULE_RING_FAN_IN`).</p>
+        </div>
+        <div class="card card-yellow">
+          <h3>DEVICE FARMS</h3>
+          <p>Tracks `device_id → sender_vpa` cardinality. `≥3` distinct VPAs on one device/emulator triggers `DEVICE_FARM_SHARED`.</p>
+        </div>
+        <div class="card card-cyan">
+          <h3>RAPID PASS-THROUGH</h3>
+          <p>Detects `A → B → C` layering when an account receives `≥₹5,000` and immediately forwards funds within 10 minutes.</p>
+        </div>
+      </div>
+      <div class="slide-footer">
+        <span>LIVE SVG MULE GRAPH RENDERED IN COMMAND CENTER</span>
+        <span>06 // GRAPH</span>
+      </div>
+    </section>
+
+    <!-- SLIDE 7 -->
+    <section class="slide">
+      <div>
+        <span class="kicker">07 // INTERVENTION ENGINE</span>
+        <h2 class="slide-title">PRE-EXECUTION &amp; POST-EXECUTION ACTION</h2>
+      </div>
+      <div class="grid-4">
+        <div class="card card-mint">
+          <h3>ALLOW (&lt;38)</h3>
+          <p>Instant clearance. Updates user's clean Welford behavioral baseline.</p>
+        </div>
+        <div class="card card-yellow">
+          <h3>CHALLENGE (38–62)</h3>
+          <p>Pre-exec step-up OTP / biometric verification before debit.</p>
+        </div>
+        <div class="card">
+          <h3>HOLD (62–82)</h3>
+          <p>Soft-hold + cooling-off timer + social-engineering warning.</p>
+        </div>
+        <div class="card card-coral">
+          <h3>BLOCK (≥82)</h3>
+          <p>Hard pre-exec block, or post-exec `LIEN_FREEZE_TRIGGERED` alert.</p>
+        </div>
+      </div>
+      <div class="card card-dark">
+        <h3>CLOSED-LOOP ANALYST INTERVENTION</h3>
+        <p>Operators can `Approve Step-Up`, `Hold &amp; Verify`, `Block &amp; Blacklist VPA` (immediately blocking all future txns to that VPA across all users), or `Mark False Positive`.</p>
+      </div>
+      <div class="slide-footer">
+        <span>DUAL-MODE: PRE_EXEC + POST_EXEC</span>
+        <span>07 // INTERVENTION</span>
+      </div>
+    </section>
+
+    <!-- SLIDE 8 -->
+    <section class="slide">
+      <div>
+        <span class="kicker">08 // VERIFIED RESULTS</span>
+        <h2 class="slide-title">BUILT, TESTED &amp; RUNNING LIVE</h2>
+      </div>
+      <div class="grid-4">
+        <div class="card card-yellow">
+          <div class="stat-num">14 / 14</div>
+          <p>Pytest suite passing (schemas, graph, ML, engine, API, WS)</p>
+        </div>
+        <div class="card card-mint">
+          <div class="stat-num">12,000</div>
+          <p>Synthetic UPI events across 7 realistic fraud typologies</p>
+        </div>
+        <div class="card card-cyan">
+          <div class="stat-num">~16 MS</div>
+          <p>Average end-to-end scoring &amp; persistence latency</p>
+        </div>
+        <div class="card">
+          <div class="stat-num">7</div>
+          <p>Interactive attack scenarios in the live Attack Studio</p>
+        </div>
+      </div>
+      <div class="card">
+        <h3>TECH STACK</h3>
+        <p class="mono">Python 3.14 · FastAPI · Uvicorn · WebSockets · scikit-learn (HGB + IsolationForest) · NumPy/Pandas · SQLite WAL · Vanilla Monochrome UI</p>
+      </div>
+      <div class="slide-footer">
+        <span>ZERO MOCKS // REAL MODEL + REAL GRAPH + REAL WEBSOCKET</span>
+        <span>08 // PROOF</span>
+      </div>
+    </section>
+
+    <!-- SLIDE 9 -->
+    <section class="slide">
+      <div>
+        <span class="kicker">09 // LIVE DEMO</span>
+        <h1 class="hero">SEE IT CATCH<br/>ATTACKS LIVE.</h1>
+        <p class="lead">Jump straight into the UPI Sentinel Command Center to fire attack scenarios, inspect 6-signal breakdowns, and blacklist mule VPAs in real time.</p>
+      </div>
+      <div class="grid-2">
+        <div class="card card-yellow">
+          <h3>COMMAND CENTER UI</h3>
+          <p class="mono">GET /</p>
+          <p style="margin-top:8px">Live WebSocket stream, Attack Studio, Custom Probe, 6-Signal Bars, and SVG Mule Graph.</p>
+        </div>
+        <div class="card card-dark">
+          <h3>REAL-TIME API &amp; STREAM</h3>
+          <p class="mono">POST /api/v1/transactions/evaluate<br/>POST /api/v1/transactions/{id}/intervene<br/>WS /ws/stream</p>
+        </div>
+      </div>
+      <div>
+        <a class="btn-brutal btn-accent" href="/" style="font-size:16px;padding:14px 24px;display:inline-block;">LAUNCH LIVE COMMAND CENTER →</a>
+      </div>
+      <div class="slide-footer">
+        <span>UPI SENTINEL // THANK YOU</span>
+        <span>09 // DEMO</span>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const slides = Array.from(document.querySelectorAll(".slide"));
+    const counter = document.getElementById("slide-counter");
+    let idx = 0;
+
+    function show(n) {
+      idx = (n + slides.length) % slides.length;
+      slides.forEach((s, i) => s.classList.toggle("active", i === idx));
+      counter.textContent = `${String(idx + 1).padStart(2, "0")} / ${String(slides.length).padStart(2, "0")}`;
+    }
+
+    document.getElementById("prev-btn").addEventListener("click", () => show(idx - 1));
+    document.getElementById("next-btn").addEventListener("click", () => show(idx + 1));
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "ArrowRight" || e.key === " ") show(idx + 1);
+      if (e.key === "ArrowLeft") show(idx - 1);
+    });
+  </script>
+</body>
+</html>

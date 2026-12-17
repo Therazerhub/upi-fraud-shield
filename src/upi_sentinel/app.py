@@ -170,6 +170,10 @@ def create_app(
         async def index():
             return FileResponse(str(STATIC_DIR / "index.html"))
 
+        @app.get("/deck")
+        async def deck():
+            return FileResponse(str(STATIC_DIR / "deck.html"))
+
     return app
 
 
