@@ -24,10 +24,10 @@ function decisionClass(decision) {
 
 async function fetchInitial() {
   const [scenarios, txns, metrics, graph] = await Promise.all([
-    fetch("/api/v1/scenarios").then((r) => r.json()),
-    fetch("/api/v1/transactions?limit=30").then((r) => r.json()),
-    fetch("/api/v1/metrics").then((r) => r.json()),
-    fetch("/api/v1/graph?limit=30").then((r) => r.json()),
+    fetch("api/v1/scenarios").then((r) => r.json()),
+    fetch("api/v1/transactions?limit=30").then((r) => r.json()),
+    fetch("api/v1/metrics").then((r) => r.json()),
+    fetch("api/v1/graph?limit=30").then((r) => r.json()),
   ]);
 
   renderScenarios(scenarios);
@@ -59,7 +59,7 @@ function renderScenarios(scenarios) {
       btn.disabled = true;
       try {
         const res = await fetch(
-          `/api/v1/simulate/${id}?execution_mode=${state.executionMode}`,
+          `api/v1/simulate/${id}?execution_mode=${state.executionMode}`,
           { method: "POST" }
         ).then((r) => r.json());
         if (res.assessments && res.assessments.length > 0) {
@@ -243,8 +243,8 @@ function renderGraph(graph) {
 
 async function refreshTelemetryAndGraph() {
   const [metrics, graph] = await Promise.all([
-    fetch("/api/v1/metrics").then((r) => r.json()),
-    fetch("/api/v1/graph?limit=30").then((r) => r.json()),
+    fetch("api/v1/metrics").then((r) => r.json()),
+    fetch("api/v1/graph?limit=30").then((r) => r.json()),
   ]);
   renderMetrics(metrics);
   renderGraph(graph);
@@ -252,7 +252,8 @@ async function refreshTelemetryAndGraph() {
 
 function connectWebSocket() {
   const proto = location.protocol === "https:" ? "wss" : "ws";
-  const ws = new WebSocket(`${proto}://${location.host}/ws/stream`);
+  const basePath = location.pathname.replace(/\/$/, "");
+  const ws = new WebSocket(`${proto}://${location.host}${basePath}/ws/stream`);
   const statusEl = document.getElementById("ws-status");
 
   ws.onopen = () => {
@@ -311,7 +312,7 @@ document.getElementById("custom-tx-form").addEventListener("submit", async (e) =
     },
   };
 
-  const res = await fetch("/api/v1/transactions/evaluate", {
+  const res = await fetch("api/v1/transactions/evaluate", {
     method: "POST",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify(payload),
@@ -326,7 +327,7 @@ document.querySelectorAll(".btn-action").forEach((btn) => {
   btn.addEventListener("click", async () => {
     if (!state.selectedId) return;
     const action = btn.dataset.action;
-    const res = await fetch(`/api/v1/transactions/${state.selectedId}/intervene`, {
+    const res = await fetch(`api/v1/transactions/${state.selectedId}/intervene`, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ action, notes: "Dashboard operator action" }),
